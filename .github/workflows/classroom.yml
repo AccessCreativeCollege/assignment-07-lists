@@ -1,0 +1,120 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: File imports without errors
+      id: file-imports-without-errors
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: File imports without errors
+        setup-command: pip install pytest --quiet
+        command: pytest tests/test_task.py::test_file_imports_without_errors -v
+        timeout: 10
+        max-score: 0
+    - name: 'Task 1: get_first_item'
+      id: task-1-get-first-item
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 1: get_first_item'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_get_first_item -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 2: get_last_item'
+      id: task-2-get-last-item
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 2: get_last_item'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_get_last_item -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 3: get_list_length'
+      id: task-3-get-list-length
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 3: get_list_length'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_get_list_length -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 4: add_item'
+      id: task-4-add-item
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 4: add_item'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_add_item -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 5: get_slice'
+      id: task-5-get-slice
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 5: get_slice'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_get_slice -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 6: find_maximum basic'
+      id: task-6-find-maximum-basic
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 6: find_maximum basic'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_find_maximum_basic -v
+        timeout: 10
+        max-score: 15
+    - name: 'Task 6: find_maximum negative numbers'
+      id: task-6-find-maximum-negative
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 6: find_maximum negative numbers'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_find_maximum_negative -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 7: reverse_list basic'
+      id: task-7-reverse-list-basic
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 7: reverse_list basic'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_reverse_list_basic -v
+        timeout: 10
+        max-score: 15
+    - name: 'Task 7: reverse_list returns list'
+      id: task-7-reverse-list-returns-list
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 7: reverse_list returns list'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_reverse_list_returns_new_list -v
+        timeout: 10
+        max-score: 10
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        FILE-IMPORTS-WITHOUT-ERRORS_RESULTS: "${{steps.file-imports-without-errors.outputs.result}}"
+        TASK-1-GET-FIRST-ITEM_RESULTS: "${{steps.task-1-get-first-item.outputs.result}}"
+        TASK-2-GET-LAST-ITEM_RESULTS: "${{steps.task-2-get-last-item.outputs.result}}"
+        TASK-3-GET-LIST-LENGTH_RESULTS: "${{steps.task-3-get-list-length.outputs.result}}"
+        TASK-4-ADD-ITEM_RESULTS: "${{steps.task-4-add-item.outputs.result}}"
+        TASK-5-GET-SLICE_RESULTS: "${{steps.task-5-get-slice.outputs.result}}"
+        TASK-6-FIND-MAXIMUM-BASIC_RESULTS: "${{steps.task-6-find-maximum-basic.outputs.result}}"
+        TASK-6-FIND-MAXIMUM-NEGATIVE_RESULTS: "${{steps.task-6-find-maximum-negative.outputs.result}}"
+        TASK-7-REVERSE-LIST-BASIC_RESULTS: "${{steps.task-7-reverse-list-basic.outputs.result}}"
+        TASK-7-REVERSE-LIST-RETURNS-LIST_RESULTS: "${{steps.task-7-reverse-list-returns-list.outputs.result}}"
+      with:
+        runners: file-imports-without-errors,task-1-get-first-item,task-2-get-last-item,task-3-get-list-length,task-4-add-item,task-5-get-slice,task-6-find-maximum-basic,task-6-find-maximum-negative,task-7-reverse-list-basic,task-7-reverse-list-returns-list
